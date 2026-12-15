@@ -1,186 +1,163 @@
-import { useEffect, useState } from "react";
+// Hero工廠 H03 Kinetic Statement — one giant word per slide, letter-by-letter entrances.
 import { Link } from "@tanstack/react-router";
+import { HeroStage, type HeroSlide } from "@/components/hero-stage";
 import heart from "@/assets/hero-heart.webp";
 import strawberry from "@/assets/hero-strawberry.webp";
 import ocean from "@/assets/hero-ocean.webp";
 import cherry from "@/assets/hero-cherry.webp";
+import darkTexture from "@/assets/bg-dark-texture.jpg";
 
-type Slide = {
-  image: string;
-  eyebrow?: string;
-  badge?: string;
-  headline: string;
-  subheadline?: string;
-  description: string;
-  cta: { label: string; to: "/collection" | "/ordering" };
-  align?: "left" | "center";
-  tone?: "light" | "dark";
-};
+type To = "/collection" | "/ordering" | "/contact" | "/about";
 
-const slides: Slide[] = [
+// header is transparent and sits over the hero (96px mobile, 128px desktop)
+const HERO_H =
+  "h-[max(480px,min(600px,calc(100svh-120px)))] md:h-[min(78svh,700px)] lg:h-[max(560px,min(80svh,750px))]";
+
+function Statement({
+  eyebrow,
+  word,
+  line,
+  primary,
+  secondary,
+  main = false,
+}: {
+  eyebrow: string;
+  word: string;
+  line: string;
+  primary: { label: string; to: To };
+  secondary: { label: string; to: To };
+  main?: boolean;
+}) {
+  const H = main ? "h1" : "h2";
+  return (
+    <div className="mx-auto flex h-full w-full max-w-[1600px] flex-col justify-end px-6 pb-20 pt-28 md:justify-center md:px-12 md:pb-10 md:pt-32">
+      <p data-hero-in className="text-[10px] uppercase tracking-luxe text-white/85 md:text-[11px]">
+        {eyebrow}
+      </p>
+      <H
+        data-hero-title
+        className="mt-3 font-serif font-light leading-[0.82] tracking-[-0.03em] text-white [text-shadow:0_2px_30px_rgba(40,25,25,.25)]"
+      >
+        <span className="block text-[clamp(4.5rem,17vw,15rem)]">{word}</span>
+        {main && (
+          <span className="mt-4 block font-sans text-sm uppercase tracking-editorial text-white/90 md:text-base">
+            Boutique Dessert Studio
+          </span>
+        )}
+      </H>
+      <p data-hero-in className="mt-6 max-w-md text-base font-light leading-relaxed text-white/90 max-sm:text-[15px]">
+        {line}
+      </p>
+      <div data-hero-in className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <Link
+          to={primary.to}
+          className="inline-flex min-h-11 items-center bg-white px-7 text-[11px] uppercase tracking-editorial text-foreground transition-colors hover:bg-[color:var(--sakura)]"
+        >
+          {primary.label}
+        </Link>
+        <Link
+          to={secondary.to}
+          className="inline-flex min-h-11 items-center border-b border-white/60 text-[11px] uppercase tracking-editorial text-white hover:border-white"
+        >
+          {secondary.label}
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+const SLIDES: HeroSlide[] = [
   {
-    image: heart,
-    eyebrow: "Pâtisserie Studio",
-    headline: "YUI",
-    subheadline: "Boutique Dessert Studio",
-    description:
-      "Crafted for quiet moments, beautiful gatherings, and seasonal celebrations.",
-    cta: { label: "Explore Collection", to: "/collection" },
-    align: "center",
-    tone: "dark",
+    kind: "designed",
+    canvas: "flow",
+    reveal: "fade",
+    textFx: "chars",
+    content: (
+      <Statement
+        main
+        eyebrow="Pâtisserie Studio · やさしい時間のために"
+        word="YUI"
+        line="Handcrafted cakes and mousse, made for quiet moments, beautiful gatherings and seasonal celebrations."
+        primary={{ label: "Explore Collection", to: "/collection" }}
+        secondary={{ label: "How ordering works", to: "/ordering" }}
+      />
+    ),
   },
   {
-    image: strawberry,
-    eyebrow: "Spring · 春",
-    headline: "Strawberry Cheesecake Collection",
-    description:
-      "Delicate layers of strawberry, cream, and handcrafted elegance made for spring gatherings.",
-    cta: { label: "View Strawberry Collection", to: "/collection" },
-    align: "left",
-    tone: "dark",
+    kind: "photo",
+    src: strawberry,
+    alt: "Strawberry cheesecake and layered strawberry mousse cake on a cake stand",
+    reveal: "diagonal",
+    textFx: "blur",
+    content: (
+      <Statement
+        eyebrow="Spring · 春"
+        word="Strawberry"
+        line="Delicate layers of strawberry, cream and handcrafted elegance, made for spring gatherings."
+        primary={{ label: "View Strawberry Collection", to: "/collection" }}
+        secondary={{ label: "Order a cake", to: "/ordering" }}
+      />
+    ),
   },
   {
-    image: cherry,
-    eyebrow: "Sakura · 桜",
-    badge: "Seasonal Limited",
-    headline: "Seasonal Cherry Collection",
-    description:
-      "A limited seasonal creation inspired by cherry blossoms, soft light, and spring sweetness.",
-    cta: { label: "Discover Seasonal Cakes", to: "/collection" },
-    align: "left",
-    tone: "dark",
+    kind: "photo",
+    src: cherry,
+    alt: "Cherry cheesecake under soft spring light",
+    reveal: "circle",
+    textFx: "chars",
+    content: (
+      <Statement
+        eyebrow="Seasonal Limited · 桜"
+        word="Sakura"
+        line="A limited seasonal creation inspired by cherry blossoms, soft light and spring sweetness."
+        primary={{ label: "Discover Seasonal Cakes", to: "/collection" }}
+        secondary={{ label: "Reserve yours", to: "/ordering" }}
+      />
+    ),
   },
   {
-    image: ocean,
-    eyebrow: "Signature",
-    headline: "Modern Mousse Creations",
-    description:
-      "Art-inspired mousse cakes designed with texture, color, and refined craftsmanship.",
-    cta: { label: "View Signature Cakes", to: "/collection" },
-    align: "left",
-    tone: "light",
+    kind: "photo",
+    src: ocean,
+    alt: "Ocean-glaze mousse cakes with blueberries",
+    reveal: "shutters",
+    textFx: "words",
+    content: (
+      <Statement
+        eyebrow="Signature · シグネチャー"
+        word="Mousse"
+        line="Art-inspired mousse cakes designed with texture, colour and refined craftsmanship."
+        primary={{ label: "View Signature Cakes", to: "/collection" }}
+        secondary={{ label: "Our story", to: "/about" }}
+      />
+    ),
+  },
+  {
+    kind: "photo",
+    src: heart,
+    alt: "Red heart-shaped mousse cake on a marble plate",
+    reveal: "zoom",
+    textFx: "lines",
+    content: (
+      <Statement
+        eyebrow="Celebrations · お祝い"
+        word="Gather"
+        line="Birthdays, anniversaries and slow afternoons. Share your occasion and date, and we will craft the cake around it."
+        primary={{ label: "Order a cake", to: "/ordering" }}
+        secondary={{ label: "Contact us", to: "/contact" }}
+      />
+    ),
   },
 ];
 
 export function HeroSlider() {
-  const [i, setI] = useState(0);
-
-  useEffect(() => {
-    const t = setInterval(() => setI((p) => (p + 1) % slides.length), 6500);
-    return () => clearInterval(t);
-  }, []);
-
   return (
-    <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-foreground">
-      {slides.map((s, idx) => {
-        const active = idx === i;
-        return (
-          <div
-            key={idx}
-            className={`absolute inset-0 transition-opacity duration-[1600ms] ease-out ${
-              active ? "opacity-100" : "opacity-0"
-            }`}
-            aria-hidden={!active}
-          >
-            <img
-              src={s.image}
-              alt={s.headline}
-              className={`h-full w-full object-cover ${active ? "kenburns" : ""}`}
-              loading={idx === 0 ? "eager" : "lazy"}
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-black/10 to-black/35" />
-            {s.align === "center" ? (
-              <div className="absolute inset-0 flex items-center justify-center px-6">
-                <div
-                  className={`max-w-2xl text-center text-white ${active ? "fade-up" : "opacity-0"}`}
-                >
-                  {s.eyebrow && (
-                    <p className="text-[10px] uppercase tracking-luxe text-white/80">
-                      {s.eyebrow}
-                    </p>
-                  )}
-                  <h1 className="mt-6 font-serif text-7xl tracking-[0.3em] md:text-9xl">
-                    {s.headline}
-                  </h1>
-                  {s.subheadline && (
-                    <p className="mt-4 text-sm uppercase tracking-editorial text-white/90">
-                      {s.subheadline}
-                    </p>
-                  )}
-                  <div className="mx-auto mt-8 h-px w-12 bg-white/60" />
-                  <p className="mx-auto mt-8 max-w-md text-base font-light leading-relaxed text-white/90">
-                    {s.description}
-                  </p>
-                  <Link
-                    to={s.cta.to}
-                    className="mt-10 inline-block border-b border-white/60 pb-1 text-[11px] uppercase tracking-editorial text-white hover:border-white"
-                  >
-                    {s.cta.label}
-                  </Link>
-                </div>
-              </div>
-            ) : (
-              <div className="absolute inset-0 flex items-end md:items-center">
-                <div
-                  className={`w-full max-w-[1600px] px-6 pb-24 md:mx-auto md:px-12 md:pb-0 ${
-                    active ? "fade-up" : "opacity-0"
-                  }`}
-                >
-                  <div className={`max-w-xl ${s.tone === "dark" ? "text-white" : "text-foreground"}`}>
-                    {s.badge && (
-                      <span className="inline-block border border-white/60 px-3 py-1 text-[10px] uppercase tracking-luxe text-white/90">
-                        {s.badge}
-                      </span>
-                    )}
-                    {s.eyebrow && !s.badge && (
-                      <p className="text-[10px] uppercase tracking-luxe text-white/80">
-                        {s.eyebrow}
-                      </p>
-                    )}
-                    <h2 className="mt-6 font-serif text-5xl leading-[1.05] md:text-7xl">
-                      {s.headline}
-                    </h2>
-                    <p className="mt-6 max-w-md text-base font-light leading-relaxed text-white/90">
-                      {s.description}
-                    </p>
-                    <Link
-                      to={s.cta.to}
-                      className="mt-10 inline-block border-b border-white/60 pb-1 text-[11px] uppercase tracking-editorial text-white hover:border-white"
-                    >
-                      {s.cta.label}
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        );
-      })}
-
-      {/* Pagination */}
-      <div className="absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 items-center gap-3">
-        {slides.map((_, idx) => (
-          <button
-            key={idx}
-            onClick={() => setI(idx)}
-            aria-label={`Slide ${idx + 1}`}
-            className="group p-2"
-          >
-            <span
-              className={`block h-px transition-all duration-500 ${
-                i === idx ? "w-10 bg-white" : "w-5 bg-white/50 group-hover:bg-white/80"
-              }`}
-            />
-          </button>
-        ))}
-      </div>
-
-      {/* Index */}
-      <div className="absolute bottom-10 right-8 z-10 hidden font-serif text-xs tracking-luxe text-white/80 md:block">
-        <span className="text-white">{String(i + 1).padStart(2, "0")}</span>
-        <span className="mx-2">—</span>
-        <span>{String(slides.length).padStart(2, "0")}</span>
-      </div>
-    </section>
+    <HeroStage
+      slides={SLIDES}
+      className={HERO_H}
+      overlay="linear-gradient(180deg, rgba(48,30,30,.45) 0%, rgba(48,30,30,0) 26%), linear-gradient(90deg, rgba(48,30,30,.58) 0%, rgba(48,30,30,.3) 45%, rgba(48,30,30,.04) 80%)"
+      designedBg={`linear-gradient(120deg, rgba(36,26,28,.55), rgba(70,40,46,.35)), url(${darkTexture}) center / cover`}
+      canvasColor="#f2c9cf"
+      accent="#f2c9cf"
+    />
   );
 }
