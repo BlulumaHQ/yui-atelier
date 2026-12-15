@@ -9,9 +9,9 @@ import darkTexture from "@/assets/bg-dark-texture.jpg";
 
 type To = "/collection" | "/ordering" | "/contact" | "/about";
 
-// header is transparent and sits over the hero (96px mobile, 128px desktop)
+// header is transparent and sits over the hero (96px mobile, 128px md+), so its height is added to every target
 const HERO_H =
-  "h-[max(480px,min(600px,calc(100svh-120px)))] md:h-[min(78svh,700px)] lg:h-[max(560px,min(80svh,750px))]";
+  "h-[max(536px,min(656px,calc(100svh-120px)))] md:h-[min(calc(70svh+128px),768px)] lg:h-[max(588px,min(calc(80svh+128px),878px,calc(100svh-64px)))]";
 
 function Statement({
   eyebrow,
