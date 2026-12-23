@@ -59,7 +59,7 @@ export function DepthSlide({
       </div>
       <img src={cut} alt="" aria-hidden className={`${FIT} pointer-events-none`} />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgba(64,32,36,.62)_0%,rgba(64,32,36,.4)_45%,rgba(64,32,36,0)_100%)]" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-[linear-gradient(0deg,rgba(52,26,30,.9)_0%,rgba(52,26,30,.72)_48%,rgba(52,26,30,0)_100%)] lg:hidden" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-[linear-gradient(0deg,rgba(52,26,30,.9)_0%,rgba(52,26,30,.72)_48%,rgba(52,26,30,0)_100%)] [@media(min-width:1280px)_and_(min-aspect-ratio:3/2)]:hidden" />
     </div>
   );
 }
